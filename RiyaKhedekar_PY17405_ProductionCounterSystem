@@ -1,0 +1,52 @@
+import random
+
+target_units = int(input("Enter target units: "))
+workers = int(input("Enter number of workers: "))
+defect_rate = float(input("Enter defect rate (%): "))
+
+total_produced = 0
+defective_items = 0
+
+print("\nProduction Report")
+
+for shift in range(1, 4):      # 3 shifts
+    print(f"\nShift {shift}")
+
+    shift_produced = 0
+
+    for cycle in range(1, 21):     # 20 machine cycles
+
+        if total_produced >= target_units:
+            print("Target achieved!")
+            break
+
+        defect = random.randint(1, 100)
+
+        if defect <= defect_rate:
+            defective_items += 1
+            print(f"Cycle {cycle}: Defective Item")
+            continue
+
+        total_produced += 1
+        shift_produced += 1
+        print(f"Cycle {cycle}: Good Item Produced")
+
+    productivity = shift_produced / workers
+
+    print("\nShift Summary")
+    print("Items Produced :", shift_produced)
+    print("Worker Productivity :", round(productivity, 2), "items per worker")
+
+    if total_produced >= target_units:
+        break
+
+print("\nFINAL REPORT")
+print("Target Units       :", target_units)
+print("Total Produced     :", total_produced)
+print("Defective Items    :", defective_items)
+print("Total Workers      :", workers)
+
+if total_produced >= target_units:
+    print("Status             : Target Achieved")
+else:
+    print("Status             : Target Not Achieved")
